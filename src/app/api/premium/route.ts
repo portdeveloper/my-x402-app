@@ -8,6 +8,7 @@ const client = createThirdwebClient({ secretKey: process.env.SECRET_KEY });
 const thirdwebX402Facilitator = facilitator({
   client,
   serverWalletAddress: process.env.SERVER_WALLET,
+  waitUntil: "confirmed", // Wait for on-chain confirmation to get tx details
 });
 
 export async function GET(request: Request) {
@@ -25,8 +26,19 @@ export async function GET(request: Request) {
         });
 
         if (result.status === 200) {
-            // If payment is settled, return paid response
-            return NextResponse.json({ message: "Payment successful!", tx: result.paymentReceipt });
+            // Log the full payment receipt to see all available fields
+            console.log("=== Payment Receipt ===");
+            console.log(JSON.stringify(result.paymentReceipt, null, 2));
+            console.log("=== Full Result ===");
+            console.log(JSON.stringify(result, null, 2));
+
+            // Return paid response with full receipt
+            return NextResponse.json({
+                message: "Payment successful!",
+                receipt: result.paymentReceipt,
+                // Include any other fields from result that might have tx info
+                settledAt: new Date().toISOString(),
+            });
         } else {
             // send payment status
             return new NextResponse(
