@@ -7,7 +7,7 @@ const client = createThirdwebClient({ secretKey: process.env.SECRET_KEY! });
 
 const thirdwebX402Facilitator = facilitator({
   client,
-  serverWalletAddress: process.env.SERVER_WALLET,
+  serverWalletAddress: process.env.SERVER_WALLET!,
   waitUntil: "confirmed", // Wait for on-chain confirmation to get tx details
 });
 
