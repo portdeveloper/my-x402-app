@@ -3,7 +3,7 @@ import { createThirdwebClient } from "thirdweb";
 import { facilitator, settlePayment } from "thirdweb/x402";
 import { monadTestnet } from "thirdweb/chains";
 
-const client = createThirdwebClient({ secretKey: process.env.SECRET_KEY });
+const client = createThirdwebClient({ secretKey: process.env.SECRET_KEY! });
 
 const thirdwebX402Facilitator = facilitator({
   client,
